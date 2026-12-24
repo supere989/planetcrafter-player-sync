@@ -1,6 +1,6 @@
 # PlanetCrafter Player Sync
 
-[Download Player Sync 1.0.0 for Windows or Linux](https://github.com/supere989/planetcrafter-player-sync/releases/tag/v1.0.0)
+[Download Player Sync for Windows or Linux](https://github.com/supere989/planetcrafter-player-sync/releases/latest)
 
 Player Sync prepares compatible mod profiles for multiplayer in The Planet Crafter. Both players should use the same desktop and game bridge version.
 
