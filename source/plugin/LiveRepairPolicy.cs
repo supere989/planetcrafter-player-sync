@@ -112,6 +112,7 @@ namespace PlanetCrafterPlayerSync
         public string activation;
         public string configKey;
         public LiveRepairBuild[] requires;
+        public LiveRepairBuild[] alternatives;
         public string[] fingerprints;
         public string[] conflicts;
         public string provenance;
@@ -179,7 +180,10 @@ namespace PlanetCrafterPlayerSync
                     !Unique(rule.fingerprints, LiveRepairSignals.KnownFingerprint, 8) || rule.fingerprints.Length == 0 ||
                     !Unique(rule.conflicts, id => id != rule.id && TryKind(id, out _), KindCount - 1) ||
                     rule.requires == null || rule.requires.Length < 1 || rule.requires.Length > 16 ||
-                    !ValidateKit(rule.requires))
+                    !ValidateKit(rule.requires) ||
+                    (rule.alternatives != null && (!ValidateKit(rule.alternatives) ||
+                        !Array.TrueForAll(rule.alternatives, alt => Array.Exists(rule.requires, primary =>
+                            string.Equals(primary.guid, alt.guid, StringComparison.OrdinalIgnoreCase))))))
                     return false;
                 if (kind == LiveRepairKind.GuestCallback &&
                     (rule.roles.Length != 1 || rule.roles[0] != "guest"))
@@ -232,7 +236,8 @@ namespace PlanetCrafterPlayerSync
             {
                 var found = Array.Find(kit, row => string.Equals(row.guid, required.guid, StringComparison.OrdinalIgnoreCase));
                 if (found == null) return "missing-mod";
-                if (!required.Same(found)) return "build-mismatch";
+                if (!required.Same(found) && (rule.alternatives == null || !Array.Exists(rule.alternatives, found.Same)))
+                    return "build-mismatch";
             }
             return null;
         }

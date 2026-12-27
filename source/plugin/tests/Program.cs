@@ -17,10 +17,13 @@ foreach (string row in new string[] { null, "", "12 kW / 25 kW", "3 kW - 4 kW = 
     Check(PowerReadout.Format(row) == row, "foreign or missing power row");
 
 var craft208 = new Guid("6625302e-e46d-4e33-b4dc-33fb68f79b4f");
-Check(CollisionPolicy.ReviewedCraft208("2.0.8", craft208), "reviewed craft pair");
-Check(!CollisionPolicy.ReviewedCraft208("2.0.8", Guid.Empty), "unknown craft rebuild");
-Check(!CollisionPolicy.ReviewedCraft208("2.0.9", craft208), "unreviewed craft release");
-Check(!CollisionPolicy.ReviewedInventoryStacking(craft208), "craft approval cannot enable watchdog");
+Check(CollisionPolicy.ReviewedStacking208("2.0.8", craft208), "reviewed Stacking pair");
+Check(!CollisionPolicy.ReviewedStacking208("2.0.8", Guid.Empty), "unknown rebuild");
+Check(!CollisionPolicy.ReviewedStacking208("2.0.9", craft208), "unreviewed release");
+Check(!CollisionPolicy.ReviewedInventoryStacking(craft208), "keep Steam settings review separate");
+Check(CollisionPolicy.ReviewedInventoryGuardModule(craft208), "reviewed watchdog module");
+Check(CollisionPolicy.ReviewedInventoryPrefetch(craft208, 273), "reviewed prefetch");
+Check(!CollisionPolicy.ReviewedInventoryPrefetch(craft208, 274), "changed 2.0.8 prefetch");
 Check(CollisionPolicy.Craft(true, true, true, true, true), "craft pair active");
 Check(!CollisionPolicy.Craft(false, true, true, true, true), "craft opt-out");
 Check(!CollisionPolicy.Craft(true, false, true, true, true), "partial registration must stay inactive");

@@ -42,7 +42,7 @@ static class Program
             Instance = provider, Version = new Version("2.0.8")
         };
         Lifecycle(guard, "Awake");
-        Check(Harmony.Installed == 0, "different Inventory Stacking version stays inactive");
+        Check(Harmony.Installed == 0, "unreviewed 2.0.8 module stays inactive");
         Chainloader.PluginInfos[GuestCraftPreview.Stacking].Version = new Version("2.0.7");
         Lifecycle(guard, "Awake");
         Check(Harmony.Installed == 1, "supported helper registered");

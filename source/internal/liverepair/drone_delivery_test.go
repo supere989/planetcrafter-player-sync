@@ -21,7 +21,7 @@ func TestDroneDeliveryCatalogRequiresReviewedPair(t *testing.T) {
 	rule := review(t, c, droneDeliveryRule)
 	architect := review(t, c, "architect-ghost").Requires[0]
 	stacking := review(t, c, "guest-callback").Requires[0]
-	if c.Revision != 5 || len(c.Repairs) != 8 || c.Repairs[6].ID != droneDeliveryRule ||
+	if c.Revision != 6 || len(c.Repairs) != 8 || c.Repairs[6].ID != droneDeliveryRule ||
 		rule.Revision != 1 || rule.Handler != droneDeliveryRule || rule.ConfigKey != "GuardDroneDeliveryMoves" ||
 		rule.Activation != "preventive" || rule.Revoked || len(rule.Conflicts) != 0 ||
 		!slices.Equal(rule.Roles, []string{"host", "guest", "solo"}) ||

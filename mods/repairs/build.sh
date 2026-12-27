@@ -23,7 +23,7 @@ compile() {
 }
 compile ArchitectPreviewGuard ArchitectPreviewGuard/*.cs
 compile InventoryLayout ../InventoryLayout/*.cs
-compile GuestCraftPreview GuestCraftPreview/*.cs
-compile GuestInventoryGuard "-r:$mine" "-r:$store" GuestInventoryGuard/*.cs ../shared/ModTheme.cs
+compile GuestCraftPreview GuestCraftPreview/*.cs ../shared/InventoryStackingBuild.cs
+compile GuestInventoryGuard "-r:$mine" "-r:$store" GuestInventoryGuard/*.cs ../shared/InventoryStackingBuild.cs ../shared/ModTheme.cs
 cp README.md manifest.json "$out/"
 (cd "$out" && zip -q -X PlayerSyncRepairKit-0.1.0.zip README.md manifest.json plugins/*.dll)

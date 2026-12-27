@@ -21,7 +21,7 @@ func TestEmptyGridCatalogRequiresReviewedPair(t *testing.T) {
 	rule := review(t, current, emptyGridRule)
 	storage := review(t, current, storageDisplayRule).Requires[0]
 	stacking := review(t, current, "guest-callback").Requires[0]
-	if current.Schema != 1 || current.Revision != 5 || len(current.Repairs) != 8 || current.Repairs[7].ID != emptyGridRule ||
+	if current.Schema != 1 || current.Revision != 6 || len(current.Repairs) != 8 || current.Repairs[7].ID != emptyGridRule ||
 		current.GameModule != "40300496-8ff8-4d16-bb4a-13de1143f7b8" || rule.Revision != 1 ||
 		rule.Handler != emptyGridRule || rule.Title != "Empty inventory layout" ||
 		rule.ConfigKey != "GuardEmptyInventoryGrid" || rule.Activation != "preventive" ||

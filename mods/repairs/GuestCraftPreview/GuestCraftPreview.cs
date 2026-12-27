@@ -16,7 +16,6 @@ public sealed class GuestCraftPreview : BaseUnityPlugin
 {
     internal const string Id = "local.planetcrafter.guestcraftpreview";
     internal const string Stacking = "com.frozenshtoldts.inventorystacking";
-    private const string SupportedVersion = "2.0.7";
 
     private static readonly MethodInfo InventoryGetter = AccessTools.DeclaredMethod(
         typeof(WorldObject), nameof(WorldObject.GetLinkedInventoryId), Type.EmptyTypes);
@@ -36,9 +35,10 @@ public sealed class GuestCraftPreview : BaseUnityPlugin
     private void Awake()
     {
         if (!Chainloader.PluginInfos.TryGetValue(Stacking, out var plugin) ||
-            !plugin.Instance || plugin.Metadata.Version.ToString() != SupportedVersion)
+            !plugin.Instance || !InventoryStackingBuild.Supports(plugin.Metadata.Version,
+                plugin.Instance.GetType().Module.ModuleVersionId))
         {
-            Logger.LogInfo("Guest crafting is inactive. This version supports Inventory Stacking 2.0.7.");
+            Logger.LogInfo("Guest crafting is inactive. Expected Inventory Stacking 2.0.7 or the reviewed 2.0.8 build.");
             return;
         }
 

@@ -1,6 +1,6 @@
 # Guest Craft Preview 0.1.0
 
-Experimental compatibility test for The Planet Crafter, BepInEx 5 and Inventory Stacking 2.0.7.
+Experimental compatibility test for The Planet Crafter, BepInEx 5 and Inventory Stacking 2.0.7 or the reviewed 2.0.8 build.
 
 The add-on changes the storage lookup used by Inventory Stacking crafting and genetics. For multiplayer guests, a chest or locker with a missing inventory ID can use its active primary storage proxy after the usual chest-opening flow has supplied the inventory. The lookup uses the proxy's live position and the game's inventory cache. Existing range, recipe and inventory filters still apply. The crafting mod still controls ingredient removal and can send removals asynchronously. Verify item counts on both players before relying on this build.
 

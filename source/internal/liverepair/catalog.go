@@ -41,6 +41,11 @@ type Build struct {
 	SHA256  string `json:"sha256"`
 }
 
+func (build Build) matches(other Build) bool {
+	return strings.EqualFold(build.GUID, other.GUID) && build.Version == other.Version &&
+		strings.EqualFold(build.SHA256, other.SHA256)
+}
+
 // Rule selects a compiled handler. Its dependencies are an exact subset of
 // the current kit. Changing them or the behavior requires a reviewed revision.
 type Rule struct {
@@ -52,6 +57,7 @@ type Rule struct {
 	Activation   string   `json:"activation"`
 	ConfigKey    string   `json:"configKey"`
 	Requires     []Build  `json:"requires"`
+	Alternatives []Build  `json:"alternatives,omitempty"`
 	Fingerprints []string `json:"fingerprints"`
 	Conflicts    []string `json:"conflicts"`
 	Provenance   string   `json:"provenance"`
@@ -112,8 +118,21 @@ func parseCatalog(data []byte) (*Catalog, error) {
 			return nil, ErrInvalid
 		}
 		seen[rule.ID] = true
-		if _, ok := canonicalKit(rule.Requires); !ok {
+		required, ok := canonicalKit(rule.Requires)
+		if !ok {
 			return nil, ErrInvalid
+		}
+		if len(rule.Alternatives) > 0 {
+			if _, ok := canonicalKit(rule.Alternatives); !ok {
+				return nil, ErrInvalid
+			}
+			for _, alternative := range rule.Alternatives {
+				if !slices.ContainsFunc(required, func(primary Build) bool {
+					return strings.EqualFold(primary.GUID, alternative.GUID)
+				}) {
+					return nil, ErrInvalid
+				}
+			}
 		}
 		for i, role := range rule.Roles {
 			if !validRole(role) || role == "unassigned" || slices.Contains(rule.Roles[:i], role) {
@@ -221,7 +240,7 @@ func (c *Catalog) Match(kit []Build, role string) []Decision {
 			build, found := builds[strings.ToLower(required.GUID)]
 			if found {
 				present++
-				if build.Version == required.Version && strings.EqualFold(build.SHA256, required.SHA256) {
+				if required.matches(build) || slices.ContainsFunc(rule.Alternatives, build.matches) {
 					exact++
 				}
 			}

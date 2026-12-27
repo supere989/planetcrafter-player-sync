@@ -5,7 +5,7 @@ Start with the [version-specific repair kit](repairs/). Keep fixes for third-par
 ## Optional mods
 
 - [Exchange Shuttle Control](ExchangeShuttleControl/) handles bulk exchange launches.
-- [Trade Rocket Stacks](TradeRocketStacks/) targets Inventory Stacking 2.0.7 only. Keep it out of 2.0.8 profiles.
+- [Trade Rocket Stacks](TradeRocketStacks/) targets Inventory Stacking 2.0.7 or the reviewed 2.0.8 build.
 - [Storage Limits](StorageLimits/) adds per-item limits. Use TradeRocketStacks/build-storage.sh with StorageLimits and shared/ModTheme.cs as the source and theme arguments.
 - [Launch Clearance](LaunchClearance/) prevents overlapping rockets.
 - [Meteor Pickup](MeteorPickup/) targets AutoMine 0.8.6. Test separately from Guest Inventory Guard because both handle impact drops.

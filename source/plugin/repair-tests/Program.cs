@@ -127,12 +127,21 @@ internal static class Program
         using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(LiveRepairCatalog.Resource);
         Check(catalog.Digest == Convert.ToHexString(SHA256.HashData(stream)).ToLowerInvariant(),
             "The catalog digest must cover the exact shared resource bytes.");
-        Check(catalog.schema == 1 && catalog.revision == 5 && catalog.repairs.Length == 8, "The reviewed catalog was loaded.");
+        Check(catalog.schema == 1 && catalog.revision == 6 && catalog.repairs.Length == 8, "The reviewed catalog was loaded.");
         foreach (var rule in catalog.repairs)
         {
             string role = rule.roles[0];
             var kit = rule.requires.Select(Clone).ToArray();
             Check(catalog.BlockReason(rule, catalog.gameModule, role, kit) == null, $"Exact {rule.id}.");
+            if (rule.id == "guest-callback" || rule.id == "inventory-prefetch" || rule.id == "manual-mining-key")
+            {
+                var alternate = rule.requires.Select(Clone).ToArray();
+                var stacking = alternate.Single(row => row.guid == "com.frozenshtoldts.inventorystacking");
+                stacking.version = "2.0.8";
+                Check(catalog.BlockReason(rule, catalog.gameModule, role, alternate) == "build-mismatch", $"Wrong digest {rule.id}.");
+                stacking.sha256 = "4bff561c858eb60719e103de3a5f1da32affcf713b8e228bb3d632e8c60b489f";
+                Check(catalog.BlockReason(rule, catalog.gameModule, role, alternate) == null, $"Reviewed 2.0.8 {rule.id}.");
+            }
             Check(catalog.BlockReason(rule, catalog.gameModule, role, null) == "verification-lost", $"Unverified {rule.id}.");
             Check(catalog.BlockReason(rule, Guid.Empty.ToString("D"), role, kit) == "game-mismatch", $"Changed game {rule.id}.");
             Check(catalog.BlockReason(rule, catalog.gameModule, "unassigned", kit) == "role-mismatch", $"Unknown role {rule.id}.");

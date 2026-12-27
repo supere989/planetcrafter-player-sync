@@ -134,14 +134,15 @@ public sealed class GuestInventoryGuard : BaseUnityPlugin
             return;
         }
         if (BepInEx.Bootstrap.Chainloader.PluginInfos.TryGetValue("local.planetcrafter.playersync", out var bridge) &&
-            bridge.Instance && bridge.Metadata.Version.ToString() == "1.2.1")
-            Logger.LogInfo("Deferring watchdog protection to PlayerSync 1.2.1.");
+            bridge.Instance && bridge.Metadata.Version >= new Version(1, 2, 1))
+            Logger.LogInfo("Deferring watchdog protection to PlayerSync.");
         else if (BepInEx.Bootstrap.Chainloader.PluginInfos.TryGetValue(
                 "com.frozenshtoldts.inventorystacking", out var stacking) &&
-            stacking.Instance && stacking.Metadata.Version.ToString() == "2.0.7")
-            BindInventoryWatchdog(harmony);
+            stacking.Instance && InventoryStackingBuild.Supports(stacking.Metadata.Version,
+                stacking.Instance.GetType().Module.ModuleVersionId))
+            BindInventoryWatchdog(harmony, stacking.Instance.GetType().Assembly);
         else
-            Logger.LogInfo("Skipping watchdog repair. Requires Inventory Stacking 2.0.7.");
+            Logger.LogInfo("Skipping watchdog repair. Requires Inventory Stacking 2.0.7 or the reviewed 2.0.8 build.");
         BindFilterInputGuard(harmony);
         try
         {
@@ -209,11 +210,11 @@ public sealed class GuestInventoryGuard : BaseUnityPlugin
         }
     }
 
-    void BindInventoryWatchdog(Harmony harmony)
+    void BindInventoryWatchdog(Harmony harmony, Assembly stackingAssembly)
     {
         try
         {
-            var inventoryPatches = AccessTools.TypeByName("PlanetCrafterInventoryStacking.InventoryPatches");
+            var inventoryPatches = stackingAssembly.GetType("PlanetCrafterInventoryStacking.InventoryPatches");
             if (inventoryPatches == null)
             {
                 log.LogInfo("Inventory Stacking watchdog is absent.");

@@ -24,7 +24,7 @@ done
 
 staging="$output/package"
 mkdir -p -- "$staging/plugins"
-sources=(TradeRocketStacks.cs TradeOrderCapacity.cs BulkFeed.cs BulkFeedPolicy.cs TradeRouteWindow.cs TradeRouteMenu.cs)
+sources=(../shared/InventoryStackingBuild.cs TradeRocketStacks.cs TradeOrderCapacity.cs BulkFeed.cs BulkFeedPolicy.cs TradeRouteWindow.cs TradeRouteMenu.cs)
 dotnet "$compiler" -nologo -noconfig -nostdlib+ -langversion:latest -optimize+ -deterministic+ -target:library \
     -out:"$staging/plugins/TradeRocketStacks.dll" "${references[@]}" "${sources[@]}"
 cp -- manifest.json README.md "$staging"

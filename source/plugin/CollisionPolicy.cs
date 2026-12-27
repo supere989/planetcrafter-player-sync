@@ -12,9 +12,12 @@ namespace PlanetCrafterPlayerSync
         private static readonly Guid StorageDisplayModule = new Guid("35e5be28-4763-416d-b599-b3a813c09615");
         private static readonly Guid EmptyGridGameModule = new Guid("40300496-8ff8-4d16-bb4a-13de1143f7b8");
 
-        private static readonly Guid Craft208Module = new Guid("6625302e-e46d-4e33-b4dc-33fb68f79b4f");
-        internal static bool ReviewedCraft208(string version, Guid module) =>
-            version == "2.0.8" && module == Craft208Module;
+        private static readonly Guid Stacking208Module = new Guid("6625302e-e46d-4e33-b4dc-33fb68f79b4f");
+        internal static bool ReviewedStacking208(string version, Guid module) =>
+            version == "2.0.8" && module == Stacking208Module;
+
+        internal static bool ReviewedInventoryGuardModule(Guid module) =>
+            ReviewedInventoryStacking(module) || module == Stacking208Module;
 
         internal static bool Craft(bool prefer, bool installedPair, bool activeLoser, bool activeWinner, bool remoteCraft) =>
             prefer && installedPair && activeLoser && activeWinner && remoteCraft;
@@ -41,7 +44,7 @@ namespace PlanetCrafterPlayerSync
             module == ArchitectGhostModule && helperSize == 35 && predicateSize == 13;
 
         internal static bool ReviewedInventoryPrefetch(Guid module, int methodSize) =>
-            ReviewedInventoryStacking(module) && methodSize == 273;
+            ReviewedInventoryGuardModule(module) && methodSize == 273;
 
         internal static bool ReviewedInventoryStacking(Guid module) => module == InventoryPrefetchModule;
 

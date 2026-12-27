@@ -98,11 +98,11 @@ namespace PlanetCrafterPlayerSync
             preferMiningKey = config.Bind(section, "PreferAutoMineManualC", true,
                 "Give C to Auto Mine manual scan when both mods use it. Left Control remains available for noclip descent.");
             preserveGuestCallbacks = config.Bind(section, "PreserveGuestInventoryCallbacks", true,
-                "Keep pending inventory callbacks when playing as a multiplayer guest with Inventory Stacking 2.0.7.");
+                "Keep pending inventory callbacks when playing as a multiplayer guest with Inventory Stacking 2.0.7 or 2.0.8.");
             guardArchitectGhost = config.Bind(section, "GuardArchitectGhostLifetime", true,
                 "Let ARCHITECT 1.6.2 treat destroyed building previews as absent after cancelling.");
             guardInventoryPrefetch = config.Bind(section, "GuardInventoryPrefetchLifetime", true,
-                "Skip an Inventory Stacking 2.0.7 remote crafting cache refresh while there is no live local player.");
+                "Skip an Inventory Stacking 2.0.7 or 2.0.8 remote crafting cache refresh while there is no live local player.");
             craftPrefix = Hook(nameof(CraftPrefix));
             stashPrefix = Hook(nameof(StashPrefix));
             gridTranspiler = Hook(nameof(GridTranspiler));
@@ -357,20 +357,8 @@ namespace PlanetCrafterPlayerSync
         private void ProbeCraft()
         {
             cfc = Plugin("aedenthorn.CraftFromContainers", "0.7.2");
-            stack = Plugin("com.frozenshtoldts.inventorystacking", "2.0.7");
-            // Other probes reassign stack. Keep the reviewed crafting pair independent.
+            stack = StackingProvider();
             craftStack = stack;
-            if (!craftStack && Chainloader.PluginInfos.TryGetValue("com.frozenshtoldts.inventorystacking", out var candidate)
-                && candidate.Instance && candidate.Metadata.Version.ToString() == "2.0.8")
-            {
-                if (!CollisionPolicy.ReviewedCraft208(candidate.Metadata.Version.ToString(),
-                    candidate.Instance.GetType().Module.ModuleVersionId))
-                {
-                    Audit("Crafting guard inactive. Unreviewed Inventory Stacking 2.0.8 module.");
-                    return;
-                }
-                craftStack = candidate.Instance;
-            }
             if (!Option(cfc, "General", "Enabled", out cfcOn) ||
                 !Option(craftStack, "RemoteCraft", "RemoteCraftEnabled", out remoteCraft))
                 return;
@@ -608,7 +596,7 @@ namespace PlanetCrafterPlayerSync
 
         private void ProbeDescent()
         {
-            stack = Plugin("com.frozenshtoldts.inventorystacking", "2.0.7");
+            stack = StackingProvider();
             autoMine = Plugin("aedenthorn.AutoMine", "0.8.6");
             if (!stack || !Option(autoMine, "General", "Enabled", out autoMineOn) ||
                 !Option(autoMine, "Options", "ManualCheckKey", out manualMiningKey) ||
@@ -689,7 +677,7 @@ namespace PlanetCrafterPlayerSync
 
         private void ProbeGuestQueue()
         {
-            var provider = Plugin("com.frozenshtoldts.inventorystacking", "2.0.7");
+            var provider = StackingProvider();
             if (!provider)
                 return;
             var patches = TypeIn(provider, StackingPatches);
@@ -728,7 +716,7 @@ namespace PlanetCrafterPlayerSync
             var timer = AccessTools.DeclaredField(patches, "_secondsSinceQueueEmpty");
             var refresh = Method(patches, "RefreshCurrentlyOpenInventoryDisplay", typeof(void));
             int size = watchdog.GetMethodBody()?.GetILAsByteArray()?.Length ?? 0;
-            if (!watchdog.IsPrivate || !watchdog.IsStatic || !CollisionPolicy.ReviewedInventoryStacking(watchdog.Module.ModuleVersionId) ||
+            if (!watchdog.IsPrivate || !watchdog.IsStatic || !CollisionPolicy.ReviewedInventoryGuardModule(watchdog.Module.ModuleVersionId) ||
                 size != CollisionPolicy.ReviewedInventoryWatchdogSize ||
                 queue?.FieldType != queueType || queue.IsStatic ||
                 handler?.FieldType != typeof(InventoriesHandler) || !handler.IsStatic ||
@@ -853,7 +841,7 @@ namespace PlanetCrafterPlayerSync
 
         private void ProbeInventoryPrefetch()
         {
-            var provider = Plugin("com.frozenshtoldts.inventorystacking", "2.0.7");
+            var provider = StackingProvider();
             if (!provider)
                 return;
             var prefetch = Method(TypeIn(provider, StackingPatches), "PrefetchNearbyContainerInventories", typeof(void));
@@ -1096,6 +1084,17 @@ namespace PlanetCrafterPlayerSync
             var relevant = type == HarmonyPatchType.Prefix ? patches.Prefixes :
                 type == HarmonyPatchType.Postfix ? patches.Postfixes : patches.Transpilers;
             return relevant.Any(patch => patch.PatchMethod == method);
+        }
+
+        private BaseUnityPlugin StackingProvider()
+        {
+            if (!Chainloader.PluginInfos.TryGetValue("com.frozenshtoldts.inventorystacking", out var info) || !info.Instance)
+                return null;
+            var version = info.Metadata.Version.ToString();
+            if (version == "2.0.7" || CollisionPolicy.ReviewedStacking208(version, info.Instance.GetType().Module.ModuleVersionId))
+                return info.Instance;
+            Audit($"Unsupported Inventory Stacking collision guard build: {version}. Expected 2.0.7 or the reviewed 2.0.8 module.");
+            return null;
         }
 
         private BaseUnityPlugin Plugin(string id, string version)

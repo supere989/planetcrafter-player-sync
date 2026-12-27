@@ -27,6 +27,14 @@ internal static class TradeRocketStacksTests
 
     internal static int Main()
     {
+        var reviewed = new Guid("6625302e-e46d-4e33-b4dc-33fb68f79b4f");
+        if (!InventoryStackingBuild.Supports(new Version("2.0.7"), Guid.Empty) ||
+            !InventoryStackingBuild.Supports(new Version("2.0.8"), reviewed) ||
+            InventoryStackingBuild.Supports(new Version("2.0.8"), Guid.Empty) ||
+            InventoryStackingBuild.Supports(new Version("2.0.9"), reviewed) ||
+            InventoryStackingBuild.Supports(new Version("2.0.8.1"), reviewed))
+            throw new Exception("Unexpected Inventory Stacking build decision");
+
         Check("first order item", OrderCapacityResult.Allowed, 0, new Dictionary<string, int>(), "seed");
         Check("twenty-sixth item exceeds the vanilla limit", OrderCapacityResult.Allowed, 25,
             new Dictionary<string, int> { ["seed"] = 25 }, "seed");

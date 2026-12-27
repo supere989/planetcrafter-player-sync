@@ -55,7 +55,7 @@ func TestStoreJournalsChangesAndSurvivesRestart(t *testing.T) {
 	receipt.Sequence, receipt.At, receipt.Dropped = 4, receipt.At+8, 1
 	receipt.Incidents = []Incident{{Fingerprint: "inventory-callback-empty", Count: 2}}
 	receipt.Decisions[0] = Decision{
-		ID: "guest-callback", Revision: 1, State: "intervened", Reason: "handled", Checks: 8, Interventions: 1,
+		ID: "guest-callback", Revision: review(t, c, "guest-callback").Revision, State: "intervened", Reason: "handled", Checks: 8, Interventions: 1,
 	}
 	if result := applyTestReceipt(t, store, c, receipt); !result.Recorded || result.Replay || result.Gap != 1 {
 		t.Fatalf("missed intervention or gap %+v", result)
@@ -165,7 +165,7 @@ func TestStoreSummarizesRepeatedActivityAndKeepsLatestCounts(t *testing.T) {
 	applyTestReceipt(t, store, c, receipt)
 	receipt.Sequence, receipt.At = 3, startAt+1
 	receipt.Decisions[0] = Decision{
-		ID: "guest-callback", Revision: 1, State: "intervened", Reason: "handled", Checks: 8, Interventions: 1,
+		ID: "guest-callback", Revision: review(t, c, "guest-callback").Revision, State: "intervened", Reason: "handled", Checks: 8, Interventions: 1,
 	}
 	if result := applyTestReceipt(t, store, c, receipt); !result.Recorded || result.Gap != 1 {
 		t.Fatalf("first intervention was lost: %+v", result)

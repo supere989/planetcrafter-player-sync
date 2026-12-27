@@ -41,6 +41,8 @@ func TestReviewedRuleMatching(t *testing.T) {
 	modified.SHA256 = strings.Repeat("c", 64)
 	wrongVersion := stacking
 	wrongVersion.Version = "2.0.8"
+	stacking208 := wrongVersion
+	stacking208.SHA256 = "4bff561c858eb60719e103de3a5f1da32affcf713b8e228bb3d632e8c60b489f"
 	caseVariant := autoMine
 	caseVariant.GUID = "aedenthorn.AutoMine"
 	duplicate := stacking
@@ -58,6 +60,11 @@ func TestReviewedRuleMatching(t *testing.T) {
 		{"version label reused for modified DLL", "guest", []Build{autoMine, modified}, manual.ID, "build-mismatch"},
 		{"SHA reused under a different version label", "guest", []Build{autoMine, wrongVersion}, manual.ID, "build-mismatch"},
 		{"guest watchdog allowed", "guest", []Build{stacking}, callback.ID, "matched"},
+		{"2.0.8 guest watchdog", "guest", []Build{stacking208}, callback.ID, "matched"},
+		{"2.0.8 prefetch", "solo", []Build{stacking208}, "inventory-prefetch", "matched"},
+		{"2.0.8 manual mining", "host", []Build{stacking208, autoMine}, manual.ID, "matched"},
+		{"2.0.8 still needs AutoMine", "host", []Build{stacking208}, manual.ID, "missing-mod"},
+		{"2.0.8 guest only", "host", []Build{stacking208}, callback.ID, "role-mismatch"},
 		{"host watchdog is separate", "host", []Build{stacking}, callback.ID, "role-mismatch"},
 		{"teardown keeps ghost eligible", "menu", architect.Requires, architect.ID, "matched"},
 		{"reviewed menu before first F7", "menu", menu.Requires, menu.ID, "matched"},
@@ -154,7 +161,7 @@ func receiptFixture(t *testing.T, c *Catalog) Receipt {
 		Schema: SchemaVersion, Session: "01a2903fe5bc790187e0d2aba3765cab", Sequence: 1, Generation: 1,
 		At: 1798250240, Role: "guest", Verified: true, CatalogSHA256: c.Digest, GameModule: c.GameModule,
 		Kit:       slices.Clone(review(t, c, "guest-callback").Requires),
-		Decisions: []Decision{{ID: "guest-callback", Revision: 1, State: "armed", Reason: "active", Checks: 3}},
+		Decisions: []Decision{{ID: "guest-callback", Revision: review(t, c, "guest-callback").Revision, State: "armed", Reason: "active", Checks: 3}},
 		Incidents: []Incident{},
 	}
 }

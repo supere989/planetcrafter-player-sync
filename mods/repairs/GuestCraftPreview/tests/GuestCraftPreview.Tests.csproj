@@ -4,6 +4,7 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../../shared/InventoryStackingBuild.cs" />
     <Compile Include="../GuestCraftPreview.cs" />
   </ItemGroup>
 </Project>

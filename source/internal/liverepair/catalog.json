@@ -1,11 +1,18 @@
 {
   "schema": 1,
-  "revision": 5,
+  "revision": 6,
   "gameModule": "40300496-8ff8-4d16-bb4a-13de1143f7b8",
   "repairs": [
     {
       "id": "guest-callback",
-      "revision": 1,
+      "alternatives": [
+        {
+          "guid": "com.frozenshtoldts.inventorystacking",
+          "version": "2.0.8",
+          "sha256": "4bff561c858eb60719e103de3a5f1da32affcf713b8e228bb3d632e8c60b489f"
+        }
+      ],
+      "revision": 2,
       "handler": "guest-callback",
       "title": "Guest inventory callbacks",
       "roles": ["guest"],
@@ -45,7 +52,14 @@
     },
     {
       "id": "inventory-prefetch",
-      "revision": 1,
+      "alternatives": [
+        {
+          "guid": "com.frozenshtoldts.inventorystacking",
+          "version": "2.0.8",
+          "sha256": "4bff561c858eb60719e103de3a5f1da32affcf713b8e228bb3d632e8c60b489f"
+        }
+      ],
+      "revision": 2,
       "handler": "inventory-prefetch",
       "title": "Inventory prefetch lifetime",
       "roles": ["host", "guest", "solo", "menu"],
@@ -65,7 +79,14 @@
     },
     {
       "id": "manual-mining-key",
-      "revision": 1,
+      "alternatives": [
+        {
+          "guid": "com.frozenshtoldts.inventorystacking",
+          "version": "2.0.8",
+          "sha256": "4bff561c858eb60719e103de3a5f1da32affcf713b8e228bb3d632e8c60b489f"
+        }
+      ],
+      "revision": 2,
       "handler": "manual-mining-key",
       "title": "AutoMine manual key priority",
       "roles": ["host", "guest", "solo", "menu"],

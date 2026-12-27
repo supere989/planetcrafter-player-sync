@@ -2,6 +2,6 @@
   "name": "TradeRocketStacks",
   "version_number": "1.0.0",
   "website_url": "",
-  "description": "Order stacks of goods through the Trade Rocket. Requires Inventory Stacking 2.0.7.",
+  "description": "Order stacks of goods through the Trade Rocket. Requires Inventory Stacking 2.0.7 or the reviewed 2.0.8 build.",
   "dependencies": ["BepInEx-BepInExPack-5.4.2305"]
 }

@@ -58,7 +58,7 @@ func TestStorageDisplayCatalogRequiresReviewedInWorldBuild(t *testing.T) {
 		GUID: "aedenthorn.storagecustomization", Version: "0.7.2",
 		SHA256: "ec28db9cad183cfd4525b5e853e15a750557981f9a35925cad2c4f5714b06c58",
 	}
-	if current.Schema != 1 || current.Revision != 5 || len(current.Repairs) != 8 ||
+	if current.Schema != 1 || current.Revision != 6 || len(current.Repairs) != 8 ||
 		current.Repairs[5].ID != storageDisplayRule || rule.Revision != 2 ||
 		rule.Handler != storageDisplayRule || rule.Title != "Storage display lifetime" ||
 		rule.ConfigKey != "GuardStorageDisplayLifetime" || rule.Activation != "preventive" ||

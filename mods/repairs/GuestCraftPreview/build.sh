@@ -22,4 +22,4 @@ done
 mkdir -p "$guest_craft_output"
 dll="$guest_craft_output/GuestCraftPreview.dll"
 [[ ! -e "$dll" ]] || { echo "Output already exists at $dll" >&2; exit 1; }
-dotnet "$compiler" -nologo -noconfig -nostdlib+ -langversion:latest -optimize+ -deterministic+ -target:library -out:"$dll" "${refs[@]}" "$source_dir/GuestCraftPreview.cs"
+dotnet "$compiler" -nologo -noconfig -nostdlib+ -langversion:latest -optimize+ -deterministic+ -target:library -out:"$dll" "${refs[@]}" "$source_dir/GuestCraftPreview.cs" "$source_dir/../../shared/InventoryStackingBuild.cs"

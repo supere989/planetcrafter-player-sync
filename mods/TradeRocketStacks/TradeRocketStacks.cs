@@ -47,7 +47,7 @@ namespace TradeRocketStacks
             {
                 if (!BindInstalledStacking())
                 {
-                    Logger.LogWarning("Trade Rocket Stacks inactive. Expected Inventory Stacking 2.0.7 and its capacity hooks.");
+                    Logger.LogWarning("Trade Rocket Stacks inactive. Expected Inventory Stacking 2.0.7 or the reviewed 2.0.8 build with capacity hooks.");
                     return;
                 }
                 bulkFeed = new BulkFeed(Config, Logger, stackSize, effectiveCapacity);
@@ -111,7 +111,8 @@ namespace TradeRocketStacks
         private bool BindInstalledStacking()
         {
             if (!Chainloader.PluginInfos.TryGetValue(StackingId, out PluginInfo stacking) ||
-                stacking.Metadata.Version != new Version(2, 0, 7) || stacking.Instance == null ||
+                stacking.Instance == null ||
+                !InventoryStackingBuild.Supports(stacking.Metadata.Version, stacking.Instance.GetType().Module.ModuleVersionId) ||
                 !stacking.Instance.Config.TryGetEntry("General", "MaxStackSize", out stackSize))
                 return false;
 

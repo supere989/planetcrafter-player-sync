@@ -110,7 +110,7 @@ namespace PlanetCrafterPlayerSync
                         plugin.Instance.Config.TryGetEntry<bool>("Reporting", "EnableErrorPopup", out var prompt) && prompt.Value)
                         AddFixed(plugin, "ErrorPointer", "Use the error prompt", "RightAlt", All,
                             "Hold while an error prompt is visible and the cursor is locked", rows, conditional: true);
-                    if (plugin.Metadata.GUID == Stack && plugin.Metadata.Version.ToString() == "2.0.7")
+                    if (plugin.Metadata.GUID == Stack && ReviewedStackingBindings(plugin))
                     {
                         AddFixed(plugin, "NoclipToggle", "Toggle noclip", "Ctrl+Shift+N", All, "While in the game", rows);
                         AddFixed(plugin, "NoclipDescendC", "Descend with C", "C", Gameplay,
@@ -335,6 +335,13 @@ namespace PlanetCrafterPlayerSync
             }
         }
 
+        private static bool ReviewedStackingBindings(PluginInfo plugin)
+        {
+            var version = plugin.Metadata.Version.ToString();
+            return version == "2.0.7" || (plugin.Instance &&
+                CollisionPolicy.ReviewedStacking208(version, plugin.Instance.GetType().Module.ModuleVersionId));
+        }
+
         private static void AddConfig(PluginInfo plugin, ConfigEntryBase entry, List<BindingRow> rows, HashSet<string> ids)
         {
             string guid = plugin.Metadata.GUID;
@@ -347,7 +354,8 @@ namespace PlanetCrafterPlayerSync
                 return;
             }
             Rule rule = Rules.FirstOrDefault(candidate => candidate.Guid == guid && candidate.Option == option);
-            bool verified = rule != null && BindingPolicy.MatchesVersion(rule.Version, plugin.Metadata.Version.ToString());
+            bool verified = rule != null && (guid == Stack ? ReviewedStackingBindings(plugin) :
+                BindingPolicy.MatchesVersion(rule.Version, plugin.Metadata.Version.ToString()));
             if (guid == BindingPolicy.FreehandGuid && option == BindingPolicy.FreehandHold)
                 verified = false; // The saved value may not match the action built at startup.
             var type = entry.SettingType;

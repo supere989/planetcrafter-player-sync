@@ -1,6 +1,8 @@
 # Trade Rocket Stacks
 
-Choose more items per stack on the Trade Rocket's purchase screen. The order uses the rocket's available slots and the current **MaxStackSize** from Inventory Stacking 2.0.7. Each item type occupies its own stacks. The order can contain up to 500 items. Planet Crafter sends each item separately in the order data and rebuilds the order on each change.
+Choose more items per stack on the Trade Rocket's purchase screen. The order uses the rocket's available slots and the current **MaxStackSize** from Inventory Stacking 2.0.7 or the reviewed 2.0.8 build. Each item type occupies its own stacks. The order can contain up to 500 items. Planet Crafter sends each item separately in the order data and rebuilds the order on each change.
+
+For 2.0.8, the module ID must be `6625302e-e46d-4e33-b4dc-33fb68f79b4f`. Stacked orders also require the active IsFull prefix and MaxItemCapacity helper.
 
 Install the local ZIP in r2modman or place `plugins/TradeRocketStacks.dll` in the active BepInEx plugins folder. Keep Inventory Stacking installed. The host can place stacked orders in solo and co-op. Guests use the standard purchase limit. The game handles launch, sale payouts, order delivery and payment per item.
 
