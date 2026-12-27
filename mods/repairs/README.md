@@ -1,4 +1,4 @@
-# PlayerSync Repair Kit 0.1.0
+# PlayerSync Repair Kit 0.1.1
 
 Experimental BepInEx 5 modpack for The Planet Crafter. Install only one copy of each plugin. Use an isolated profile and a disposable save. Remove individual copies of these four fixes from that profile before importing the kit. Restart after changing mods. Remove the kit through the manager to undo it.
 
@@ -11,7 +11,7 @@ Experimental BepInEx 5 modpack for The Planet Crafter. Install only one copy of 
 
 Each plugin checks its own target before patching. Missing hard dependencies can appear as skipped plugins in BepInEx. The 2.0.8 hooks require module ID `6625302e-e46d-4e33-b4dc-33fb68f79b4f` and matching signatures. Guest Craft Preview respects `RemoteCraftEnabled`. The kit does not change the installed versions or require PlayerSync to join a game.
 
-With the PlayerSync 1.2.1 bridge loaded, its collision guards own the ARCHITECT preview and inventory watchdog hooks. The kit skips those two hooks even if the player disabled them in the bridge. The watchdog also defers to newer bridges. The original 1.2.1 bridge cannot guard 2.0.8, so use a bridge with the updated collision guards for that combination. See the [live repair catalog](../../source/internal/liverepair/catalog.json) for the bridge’s separate version and file requirements.
+With the PlayerSync 1.2.1 or newer bridge loaded, its collision guards own the ARCHITECT preview and inventory watchdog hooks. The kit skips those two hooks even if the player disabled them in the bridge. The original 1.2.1 bridge cannot guard 2.0.8, so use a bridge with the updated collision guards for that combination. See the [live repair catalog](../../source/internal/liverepair/catalog.json) for the bridge’s separate version and file requirements.
 
 ## Build from the repository
 

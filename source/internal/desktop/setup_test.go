@@ -68,6 +68,7 @@ func TestSetupRecentPublicBridgesUpgradeOnly(t *testing.T) {
 		"1.1.4": "39f0f55c84f28e99f87da9a53ea2281a5130dafb8bbc8406bcd192e56683805b",
 		"1.1.5": "fe689f2878cb4441659ee14bc1063d7a658157cf99da935d4745e6e22baa8836",
 		"1.2.0": vortexPrerequisite120BridgeSHA,
+		"1.2.1": vortexPrerequisite121BridgeSHA,
 	} {
 		for _, tc := range []struct{ manager, owner, action, format string }{
 			{"manual", "unclaimed", "apply", ""},

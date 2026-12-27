@@ -24,8 +24,10 @@ const rc7Manifest = "1cb944c7a0840ef018544fae2f6452716a67ef88b421664da9f7fc90f2d
 const rc11Manifest = "854443360b4d3ed0e93a9a9515b48434864539a39a9b866d71922d4670a0e2dc";
 const nativeManifest = "f3cfaaa3ad8e56ea6f88cff4a4c1c989a302af5558f473e367b11e5f36dfccb0";
 const release120Manifest = "2f01f8e7a7718ed8ca5334bce21f60687fddda28f3559e480a1cad84de9b2ed0";
-const newManifest = "021da66b8d08ec5a1c7cbd1ffbbbe58752c4411ca037150eeb060890b277be47";
-const archiveHash = "2390e8d1963096ff82df632c4abbff4f893a21106857e24cf2fabff685c489a1";
+const release121Manifest = "021da66b8d08ec5a1c7cbd1ffbbbe58752c4411ca037150eeb060890b277be47";
+const newManifest = "cfffdee3178fc5e53239f87e3a3f0d0a32d2e7ca4692017d07c245ac21f647ca";
+const archiveHash = "dd024a59858ebb5250aa195fad2846105d42a757a7112b0521304c2a4fc116cd";
+const release121ArchiveHash = "2390e8d1963096ff82df632c4abbff4f893a21106857e24cf2fabff685c489a1";
 const release120ArchiveHash = "2aaa8fbfc3e5cda152963e3b7fc8826d562882ae80f119310ada55a5443e2020";
 const rc11ArchiveHash = "fa762daee3fe0a304df6bcfea6069cf87af14b91937a3f19bcc6ea6b34ba01bc";
 const rc7ArchiveHash = "8f4b577964e32e2ff6761ceb24883100e4e36102faaa9b6c7b0123275e704bee";
@@ -43,7 +45,7 @@ function request(scope = "a".repeat(32), now = Date.now(), manifest = oldManifes
   return {
     schema: 2, id, scope, game_id: game, profile_id: "active", instance: "vortex",
     expires_ms: now + 14_000,
-    source: oldSource, manifest, sha256: archiveHash, size: 15791518,
+    source: oldSource, manifest, sha256: archiveHash, size: 15791809,
   };
 }
 
@@ -80,6 +82,8 @@ test("accepts only the verified sources for the production upgrade", () => {
   assert.deepEqual(readUpgradeRequestShape(native, now), native);
   const release120 = request(undefined, now, release120Manifest);
   assert.deepEqual(readUpgradeRequestShape(release120, now), release120);
+  const release121 = request(undefined, now, release121Manifest);
+  assert.deepEqual(readUpgradeRequestShape(release121, now), release121);
   assert.equal(readUpgradeRequestShape(legacyRequest(undefined, now), now), undefined);
   const legacy = legacyRequest(undefined, now);
   assert.deepEqual(readUpgradeRequestShape(legacy, now, true), legacy);
@@ -95,6 +99,7 @@ test("accepts only the verified sources for the production upgrade", () => {
     { sha256: rc7ArchiveHash, size: 15793671 },
     { sha256: rc11ArchiveHash, size: 15793742 },
     { sha256: release120ArchiveHash, size: 15791516 },
+    { sha256: release121ArchiveHash, size: 15791518 },
     { sha256: "b".repeat(64) }, { size: 6 }, { loader_id: "loader" },
     { cmd: "anything" }, { schema: 1 }, { schema: 3 }, { expires_ms: now }, { game_id: "other" },
   ]) {
@@ -490,7 +495,8 @@ async function runUpgrade(t, fault, recovery, priorManifest = oldManifest) {
 test("upgrades only the active Vortex profile", t => runUpgrade(t));
 test("upgrades the verified private 1.1.6 package", t => runUpgrade(t, "", undefined, labManifest));
 test("upgrades the verified native invite 1.1.6 package", t => runUpgrade(t, "", undefined, nativeManifest));
-test("upgrades the published 1.2.0 package to 1.2.1", t => runUpgrade(t, "", undefined, release120Manifest));
+test("upgrades the published 1.2.0 package to 1.2.2", t => runUpgrade(t, "", undefined, release120Manifest));
+test("upgrades the published 1.2.1 package to 1.2.2", t => runUpgrade(t, "", undefined, release121Manifest));
 test("upgrades the published 1.1.5 package", t => runUpgrade(t, "", undefined, previousReleaseManifest));
 test("upgrades the verified release candidate 5 package", t => runUpgrade(t, "", undefined, rc5Manifest));
 test("upgrades the verified release candidate 7 package", t => runUpgrade(t, "", undefined, rc7Manifest));

@@ -13,7 +13,7 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[BepInPlugin(Id, "Guest Inventory Guard", "1.3.3")]
+[BepInPlugin(Id, "Guest Inventory Guard", "1.3.4")]
 [BepInDependency("aedenthorn.AutoMine")]
 [BepInDependency("aedenthorn.QuickStore")]
 [BepInDependency("local.planetcrafter.playersync", BepInDependency.DependencyFlags.SoftDependency)]

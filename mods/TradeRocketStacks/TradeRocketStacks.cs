@@ -11,7 +11,7 @@ using Unity.Netcode;
 
 namespace TradeRocketStacks
 {
-    [BepInPlugin(Id, "Trade Rocket Stacks", "1.0.0")]
+    [BepInPlugin(Id, "Trade Rocket Stacks", "1.0.1")]
     [BepInDependency(StackingId, "2.0.7")]
     [BepInDependency(MenuId, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("local.planetcrafter.storagelimits", BepInDependency.DependencyFlags.SoftDependency)]

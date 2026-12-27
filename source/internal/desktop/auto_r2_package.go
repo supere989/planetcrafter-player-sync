@@ -30,6 +30,7 @@ var r2OwnedBridgeSources = []r2OwnedBridgeRelease{
 	{"1.1.6", "ac6508bc37220720062aeb8526d2f9f654fd7a3fe33fdc131f8d5cbbee7cab38", vortexPrerequisiteRC11BridgeSHA},
 	{"1.1.6", "d3d77cf4b9b17526b39f1408001dfd46753a505598a236089c7eed65cdf633c3", vortexPrerequisiteNativeBridgeSHA},
 	{"1.2.0", "ef70d2a61ea498474640c9b255b337f206f5961586cc16701357453710a54ee3", vortexPrerequisite120BridgeSHA},
+	{"1.2.1", "24aba1319f2880b0440020ea4369fe7be889ef956431dbff5b460d941aaea581", vortexPrerequisite121BridgeSHA},
 }
 
 var errR2BridgePackage = errors.New("The manager's bridge package or cache could not be verified. Review the existing package in the selected profile.")

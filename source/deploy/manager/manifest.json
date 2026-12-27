@@ -1,9 +1,9 @@
 {
   "name": "PlanetCrafterPlayerSync",
   "author": "supere989",
-  "version_number": "1.2.1",
+  "version_number": "1.2.2",
   "website_url": "https://github.com/supere989/planetcrafter-player-sync",
-  "description": "Steam invitations and mod checks for multiplayer. Requires ModConfMenu and Player Sync desktop 1.2.1.",
+  "description": "Steam invitations and mod checks for multiplayer. Requires ModConfMenu and Player Sync desktop 1.2.2.",
   "dependencies": [
     "BepInEx-BepInExPack-5.4.2305"
   ]

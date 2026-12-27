@@ -10,7 +10,7 @@ using SpaceCraft;
 using Unity.Netcode;
 using UnityEngine;
 
-[BepInPlugin(Id, "Guest Craft Preview", "0.1.0")]
+[BepInPlugin(Id, "Guest Craft Preview", "0.1.1")]
 [BepInDependency(Stacking)]
 public sealed class GuestCraftPreview : BaseUnityPlugin
 {

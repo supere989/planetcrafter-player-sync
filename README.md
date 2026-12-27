@@ -4,16 +4,16 @@
 
 Play *The Planet Crafter* with a friend's mods through a normal Steam invitation. The host chooses a profile in their mod manager. When the guest accepts the invitation, Player Sync prepares the host's required files in a temporary profile **before the game starts**. The guest keeps their usual profile.
 
-## Download Player Sync 1.2.1
+## Download Player Sync 1.2.2
 
 | System | Download and extract the entire ZIP | Start this file |
 | --- | --- | --- |
-| Windows x64 | [Full-Auto for Windows](https://github.com/supere989/planetcrafter-player-sync/releases/download/v1.2.1/PlanetCrafter-Player-Sync-Full-Auto-1.2.1-windows-x64.zip) | `player-sync.exe` |
-| Linux x64 with Proton | [Full-Auto for Linux](https://github.com/supere989/planetcrafter-player-sync/releases/download/v1.2.1/PlanetCrafter-Player-Sync-Full-Auto-1.2.1-linux-x64.zip) | `./player-sync` |
+| Windows x64 | [Full-Auto for Windows](https://github.com/supere989/planetcrafter-player-sync/releases/download/v1.2.2/PlanetCrafter-Player-Sync-Full-Auto-1.2.2-windows-x64.zip) | `player-sync.exe` |
+| Linux x64 with Proton | [Full-Auto for Linux](https://github.com/supere989/planetcrafter-player-sync/releases/download/v1.2.2/PlanetCrafter-Player-Sync-Full-Auto-1.2.2-linux-x64.zip) | `./player-sync` |
 
-[Latest release](https://github.com/supere989/planetcrafter-player-sync/releases/latest) · [What's new in 1.2.1](https://github.com/supere989/planetcrafter-player-sync/releases/tag/v1.2.1) · [Setup and troubleshooting](SETUP.md)
+[Latest release](https://github.com/supere989/planetcrafter-player-sync/releases/latest) · [What's new in 1.2.2](https://github.com/supere989/planetcrafter-player-sync/releases/tag/v1.2.2) · [Setup and troubleshooting](SETUP.md)
 
-**Already installed?** Start Player Sync with the launcher above and leave the game closed. The launcher checks for signed updates and restarts when idle. Version 1.2.1 also updates the recognized Player Sync mod (the **bridge**) in the selected manager profile. [Update now or check progress](SETUP.md#update-player-sync).
+**Already installed?** Start Player Sync with the launcher above and leave the game closed. The launcher checks for signed updates and restarts when idle. Version 1.2.2 also updates the recognized Player Sync mod (the **bridge**) in the selected manager profile. [Update now or check progress](SETUP.md#update-player-sync).
 
 ## First setup on both computers
 
@@ -33,7 +33,7 @@ If Steam opens the main menu or a mod is missing, [check the symptom and next st
 
 ## Source and license
 
-The [source snapshot](source/) includes the 1.2.1 desktop, in-game bridge, manager integration, services and tests, with the subsequent server dependency fix. Run build commands from the `source/` directory. The workflows there document the build and do not run on pushes to this repository.
+The [source snapshot](source/) includes the 1.2.2 desktop, in-game bridge, manager integration, services and tests, including the server dependency fix. Run build commands from the `source/` directory. The workflows there document the build and do not run on pushes to this repository.
 
 Player Sync’s original code is licensed under the [GNU General Public License version 3 only](LICENSE) (`GPL-3.0-only`). Third-party software and separately installed mods retain their own licenses.
 

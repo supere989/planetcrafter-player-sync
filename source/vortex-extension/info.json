@@ -1,6 +1,6 @@
 {
   "name": "Planet Crafter Player Sync Profiles",
   "author": "supere989",
-  "version": "0.3.12",
+  "version": "0.3.13",
   "description": "Publish Vortex profile and package inventories to Player Sync, install and upgrade prerequisites, repair duplicate DLLs and deploy the verified suggested Viewer."
 }

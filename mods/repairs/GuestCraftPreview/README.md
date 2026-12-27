@@ -1,4 +1,4 @@
-# Guest Craft Preview 0.1.0
+# Guest Craft Preview 0.1.1
 
 Experimental compatibility test for The Planet Crafter, BepInEx 5 and Inventory Stacking 2.0.7 or the reviewed 2.0.8 build.
 

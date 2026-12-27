@@ -79,6 +79,14 @@ func TestVortexPrerequisiteSourceRequiresExactVerifiedBuild(t *testing.T) {
 		release120.matchesPin(packItem{Version: "1.2.0", SHA256: vortexPrerequisiteNewBridgeSHA}) {
 		t.Fatal("the published 1.2.0 build should match only its exact prior manifest and bridge pin")
 	}
+	release121, ok := knownVortexPrerequisiteSource(vortexPrerequisite121BridgeSHA)
+	if !ok || !release121.knownSource() || release121.version != "1.2.1" ||
+		release121.manifest != vortexPrerequisite121Manifest ||
+		!release121.matchesPin(packItem{Version: "1.2.1", SHA256: vortexPrerequisite121BridgeSHA}) ||
+		release121.matchesPin(packItem{Version: DesktopVersion, SHA256: vortexPrerequisite121BridgeSHA}) ||
+		release121.matchesPin(packItem{Version: "1.2.1", SHA256: vortexPrerequisiteNewBridgeSHA}) {
+		t.Fatal("the published 1.2.1 build should match only its exact prior manifest and bridge pin")
+	}
 	for _, invalid := range []vortexPrerequisiteBuild{
 		{DesktopVersion, vortexPrerequisiteNewBridgeSHA, vortexPrerequisiteNewManifest},
 		{"1.1.6", strings.Repeat("a", 64), vortexPrerequisiteLabManifest},
@@ -99,6 +107,9 @@ func TestVortexPrerequisiteSourceRequiresExactVerifiedBuild(t *testing.T) {
 		{release120.version, release120.bridgeSHA, vortexPrerequisiteNewManifest},
 		{release120.version, vortexPrerequisiteNewBridgeSHA, release120.manifest},
 		{DesktopVersion, release120.bridgeSHA, release120.manifest},
+		{release121.version, release121.bridgeSHA, vortexPrerequisiteNewManifest},
+		{release121.version, vortexPrerequisiteNewBridgeSHA, release121.manifest},
+		{DesktopVersion, release121.bridgeSHA, release121.manifest},
 	} {
 		if invalid.knownSource() {
 			t.Fatalf("unrecognized version, DLL and manifest tuple was accepted: %+v", invalid)

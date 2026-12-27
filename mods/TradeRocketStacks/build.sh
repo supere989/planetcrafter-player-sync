@@ -31,5 +31,5 @@ cp -- manifest.json README.md "$staging"
 rsvg-convert --width 256 --height 256 --output "$staging/icon.png" icon.svg
 (
     cd "$staging"
-    zip -q -X "$output/Local-TradeRocketStacks-1.0.0.zip" manifest.json README.md icon.png plugins/TradeRocketStacks.dll
+    zip -q -X "$output/Local-TradeRocketStacks-1.0.1.zip" manifest.json README.md icon.png plugins/TradeRocketStacks.dll
 )

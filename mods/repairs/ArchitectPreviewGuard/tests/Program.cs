@@ -72,6 +72,10 @@ class Program {
         plugins["local.planetcrafter.playersync"] = new() { Version = new Version("1.2.1") };
         awake.Invoke(guard, null);
         Check(guard.Logger.Last.StartsWith("Deferring"));
+        plugins["local.planetcrafter.playersync"].Version = new Version("1.2.2");
+        guard.Logger.Last = "";
+        awake.Invoke(guard, null);
+        Check(guard.Logger.Last.StartsWith("Deferring"));
         plugins.Clear();
         awake.Invoke(guard, null);
         Check(guard.Logger.Last.StartsWith("Inactive"));

@@ -163,7 +163,7 @@ namespace PlanetCrafterPlayerSync
         internal const int MaxIdLength = 128;
         internal const string ReasonPrefix = "PCS2:";
         internal const string PluginId = "local.planetcrafter.playersync";
-        internal const string CurrentVersion = "1.2.1";
+        internal const string CurrentVersion = "1.2.2";
 
         private const string Tag = ReasonPrefix;
         private const string NotReady = "!";

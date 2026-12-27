@@ -16,5 +16,5 @@ bash plugin/build.sh "$refs" "$refs" "$refs/ModConfMenu.dll" build/plugin
 step=verification
 # This digest comes from compiling the same sources against the installed game
 # and mod assemblies with .NET SDK 8.0.422. Never ship a different binding.
-echo '8626fbfc7694522a350b054d1efc25be709933389a0df24b5ea802198e8fcccf  build/plugin/PlayerSyncPlugin.dll' | sha256sum --check
+echo 'ed94a5331c98f7e5b6056389fd51791ad65c4fd6f08f86b33fb245202a0d3a6f  build/plugin/PlayerSyncPlugin.dll' | sha256sum --check
 echo 'The compiled bridge matches the game-reference build byte for byte.' >> "$summary"

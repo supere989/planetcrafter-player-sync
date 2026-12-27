@@ -1,6 +1,6 @@
 # From a clean installation to multiplayer
 
-Player Sync follows the selected profile in a supported mod manager. The [1.2.1 release record](releases/1.2.1.md) lists the tested update paths. The acceptance criteria below also describe setup goals that depend on package availability. [See the quick setup and Steam invitation steps](../README.md#play-with-a-friend).
+Player Sync follows the selected profile in a supported mod manager. The [1.2.2 release record](releases/1.2.2.md) lists the tested update paths. The acceptance criteria below also describe setup goals that depend on package availability. [See the quick setup and Steam invitation steps](../README.md#play-with-a-friend).
 
 ## First contact
 

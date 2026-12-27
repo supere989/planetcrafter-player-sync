@@ -1,6 +1,6 @@
-# Architect Preview Guard 1.0.1
+# Architect Preview Guard 1.0.2
 
-PlayerSync 1.2.1 owns the preview hook when loaded. In that case the standalone guard logs its deferral and stays inactive.
+PlayerSync 1.2.1 and later own the preview hook when loaded. In that case the standalone guard logs its deferral and stays inactive.
 
 For The Planet Crafter with BepInEx 5 and ARCHITECT 1.6.2. Install only on the PC showing the GetGhostGameObject exception. No host install is needed for a guest's display fix.
 

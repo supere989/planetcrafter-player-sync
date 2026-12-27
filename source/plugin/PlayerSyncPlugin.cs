@@ -24,7 +24,7 @@ namespace PlanetCrafterPlayerSync
     public sealed class PlayerSyncPlugin : BaseUnityPlugin
     {
         private const string Guid = "local.planetcrafter.playersync";
-        internal const string PluginVersion = "1.2.1";
+        internal const string PluginVersion = "1.2.2";
         private const int MaxSummary = 1000;
         private const int MaxCaptureWidth = 960;
         private const int MaxCaptureHeight = 540;

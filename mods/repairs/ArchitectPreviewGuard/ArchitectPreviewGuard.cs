@@ -8,7 +8,7 @@ using BepInEx.Logging;
 using HarmonyLib;
 using UnityEngine;
 
-[BepInPlugin(Id, "Architect Preview Guard", "1.0.1")]
+[BepInPlugin(Id, "Architect Preview Guard", "1.0.2")]
 [BepInDependency("local.planetcrafter.playersync", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Architect, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class ArchitectPreviewGuard : BaseUnityPlugin
@@ -25,9 +25,9 @@ public sealed class ArchitectPreviewGuard : BaseUnityPlugin
     {
         log = Logger;
         if (Chainloader.PluginInfos.TryGetValue("local.planetcrafter.playersync", out var bridge) &&
-            bridge.Instance != null && bridge.Metadata.Version.ToString() == "1.2.1")
+            bridge.Instance != null && bridge.Metadata.Version >= new Version(1, 2, 1))
         {
-            log.LogInfo("Deferring preview protection to PlayerSync 1.2.1.");
+            log.LogInfo("Deferring preview protection to PlayerSync.");
             return;
         }
         if (!Chainloader.PluginInfos.TryGetValue(Architect, out var mod) ||

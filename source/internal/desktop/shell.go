@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-const DesktopVersion = "1.2.1"
+const DesktopVersion = "1.2.2"
 
 type desktopAttention struct {
 	Phase string `json:"phase"`

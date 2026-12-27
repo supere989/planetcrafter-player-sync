@@ -19,8 +19,8 @@ const (
 	vortexUpgradeJournalFile = "vortex-upgrade-journal.json"
 	vortexUpgradeReceiptBase = "vortex-upgrade-receipt-"
 	vortexUpgradeSchema      = 2
-	vortexUpgradeZIPSize     = 15791518
-	vortexUpgradeZIPSHA      = "2390e8d1963096ff82df632c4abbff4f893a21106857e24cf2fabff685c489a1"
+	vortexUpgradeZIPSize     = 15791809
+	vortexUpgradeZIPSHA      = "dd024a59858ebb5250aa195fad2846105d42a757a7112b0521304c2a4fc116cd"
 )
 
 type vortexUpgradeRequest struct {

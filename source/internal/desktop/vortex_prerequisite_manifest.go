@@ -27,7 +27,8 @@ const (
 	vortexPrerequisiteRC11Manifest     = "854443360b4d3ed0e93a9a9515b48434864539a39a9b866d71922d4670a0e2dc"
 	vortexPrerequisiteNativeManifest   = "f3cfaaa3ad8e56ea6f88cff4a4c1c989a302af5558f473e367b11e5f36dfccb0"
 	vortexPrerequisite120Manifest      = "2f01f8e7a7718ed8ca5334bce21f60687fddda28f3559e480a1cad84de9b2ed0"
-	vortexPrerequisiteNewManifest      = "021da66b8d08ec5a1c7cbd1ffbbbe58752c4411ca037150eeb060890b277be47"
+	vortexPrerequisite121Manifest      = "021da66b8d08ec5a1c7cbd1ffbbbe58752c4411ca037150eeb060890b277be47"
+	vortexPrerequisiteNewManifest      = "cfffdee3178fc5e53239f87e3a3f0d0a32d2e7ca4692017d07c245ac21f647ca"
 	vortexPrerequisiteOldBridgeSHA     = "56e3d5e340bca7fe4f1b09b20edce78791cb61acec2f549c85bedbc76ea65426"
 	vortexPrerequisite115BridgeSHA     = "fe689f2878cb4441659ee14bc1063d7a658157cf99da935d4745e6e22baa8836"
 	vortexPrerequisiteLabBridgeSHA     = "64003ed407fca8e1a42ea1e964ad7dad1fbef40401e25e559d574282ea8910b4"
@@ -36,7 +37,8 @@ const (
 	vortexPrerequisiteRC11BridgeSHA    = "a838b5fba2a0688bb931e870cd2ec2e692eb2c2c5ed3218b3d9fa275421a4e9e"
 	vortexPrerequisiteNativeBridgeSHA  = "72f376b8ce92bc80b1f1f3abb1448134c0a2acd27211a8d69ac49064ed51f0df"
 	vortexPrerequisite120BridgeSHA     = "fb658ddb3052b672a4d6b9ac28477ee8bd70413d9bb117b5f4fa7b5098f74739"
-	vortexPrerequisiteNewBridgeSHA     = "8626fbfc7694522a350b054d1efc25be709933389a0df24b5ea802198e8fcccf"
+	vortexPrerequisite121BridgeSHA     = "8626fbfc7694522a350b054d1efc25be709933389a0df24b5ea802198e8fcccf"
+	vortexPrerequisiteNewBridgeSHA     = "ed94a5331c98f7e5b6056389fd51791ad65c4fd6f08f86b33fb245202a0d3a6f"
 	vortexPrerequisiteOldBridgeVersion = "1.1.1"
 	vortexPrerequisiteBridge           = "BepInEx/" + manualSetupPath
 	vortexPrerequisiteCount            = 33
@@ -69,6 +71,8 @@ func knownVortexPrerequisiteSource(bridgeSHA string) (vortexPrerequisiteBuild, b
 		return vortexPrerequisiteBuild{"1.1.6", bridgeSHA, vortexPrerequisiteNativeManifest}, true
 	case vortexPrerequisite120BridgeSHA:
 		return vortexPrerequisiteBuild{"1.2.0", bridgeSHA, vortexPrerequisite120Manifest}, true
+	case vortexPrerequisite121BridgeSHA:
+		return vortexPrerequisiteBuild{"1.2.1", bridgeSHA, vortexPrerequisite121Manifest}, true
 	default:
 		return vortexPrerequisiteBuild{}, false
 	}

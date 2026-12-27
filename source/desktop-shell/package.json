@@ -1,7 +1,7 @@
 {
   "name": "planetcrafter-player-sync",
   "productName": "PlanetCrafter Player Sync",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "edition": "player-sync-session",
   "protocol": 5,
   "fullAuto": true,

@@ -1,6 +1,6 @@
 {
   "name": "ArchitectPreviewGuard",
-  "version_number": "1.0.1",
+  "version_number": "1.0.2",
   "website_url": "",
   "description": "Skip expired building previews in ARCHITECT 1.6.2. Local compatibility fix for Planet Crafter.",
   "dependencies": ["BepInEx-BepInExPack-5.4.2305"]

@@ -1,6 +1,6 @@
-# PlanetCrafter Player Sync 1.2.1
+# PlanetCrafter Player Sync 1.2.2
 
-Use the desktop and bridge from the same 1.2.1 release on both computers. Install BepInEx 5 and [ModConfMenu](https://www.nexusmods.com/planetcrafter/mods/300) with action contract 1.
+Use the desktop and bridge from the same 1.2.2 release on both computers. Install BepInEx 5 and [ModConfMenu](https://www.nexusmods.com/planetcrafter/mods/300) with action contract 1.
 
 Keep the game closed while Player Sync updates an existing recognized bridge after a signed desktop update. Leave Vortex open to deploy or quit r2modman for package replacement. If **Game setup** asks for manual installation, install the matching package for your manager and deploy if you use Vortex. Enable just one copy of `PlayerSyncPlugin.dll` in the active profile. Select **Check dependencies** to confirm the result.
 

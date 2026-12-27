@@ -444,6 +444,8 @@ func knownSetupBridgeVersion(digest string) string {
 		return "1.1.5"
 	case vortexPrerequisite120BridgeSHA:
 		return "1.2.0"
+	case vortexPrerequisite121BridgeSHA:
+		return "1.2.1"
 	}
 	if bundle, err := checkCompiledBridge(); err == nil && digest == bundle.DLLSHA {
 		return bundle.Version

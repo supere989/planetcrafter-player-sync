@@ -57,6 +57,9 @@ func (h vortexConnectorHashes) recognizedOld() bool {
 	}), (vortexConnectorHashes{
 		"c8fceb1fd45a755ea9e20e0f17b5e5ee80d1dfd744243c9ab3efc4bfc8baa7be",
 		"b6b0e5c2e92a1b2c172551aefd206151bc664eadb05cdda21771c8b39f69f263",
+	}), (vortexConnectorHashes{
+		"613e2cb022040928efc03f3102c128bd7ef1e4b672cdb9a948fd62fa681d7ac9",
+		"d071427343a346601148ebdec88c952c35f35c7260e11e6888427475d89fb2dc",
 	}):
 		return true
 	default:

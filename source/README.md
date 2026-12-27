@@ -6,9 +6,9 @@ Player Sync’s original code is licensed under GPL-3.0-only. Third-party depend
 
 Player Sync helps you and a friend get the same mods ready before you enter a world in *The Planet Crafter*. Choose a profile, check your installation and launch the game from one window. You can also play solo with your usual profile.
 
-**[Download 1.2.1 for Windows and Linux](https://github.com/supere989/planetcrafter-player-sync/releases/tag/v1.2.1)** · [Setup and troubleshooting](https://github.com/supere989/planetcrafter-player-sync/blob/main/SETUP.md) · [ModConfMenu controls](deploy/manager/README.md)
+**[Download 1.2.2 for Windows and Linux](https://github.com/supere989/planetcrafter-player-sync/releases/tag/v1.2.2)** · [Setup and troubleshooting](https://github.com/supere989/planetcrafter-player-sync/blob/main/SETUP.md) · [ModConfMenu controls](deploy/manager/README.md)
 
-**New in 1.2.1** · After a signed desktop update, Player Sync automatically updates the recognized in-game bridge in your [selected Vortex or r2modman profile](docs/profile-inventory.md#which-profile-will-play). Keep Planet Crafter closed until the update finishes.
+**New in 1.2.2** · The bridge recognizes the reviewed Inventory Stacking 2.0.8 build for crafting prefetch, guest inventory callbacks and shortcut detection. After a signed desktop update, Player Sync automatically updates the recognized in-game bridge in your [selected Vortex or r2modman profile](docs/profile-inventory.md#which-profile-will-play). Keep Planet Crafter closed until the update finishes.
 
 Open [Mods](docs/mod-manager.md) to prepare an editable copy, install a ZIP, change key bindings and launch with your settings. Open ModConfMenu in the game to adjust the same profile.
 
@@ -169,4 +169,4 @@ Automatic delivery can make up to three attempts in 90 seconds for temporary out
 
 ## Build and operate
 
-[1.2.1 release record](docs/releases/1.2.1.md) · [Build the desktop and bridge](docs/packaging.md) · [How sessions work](docs/design.md) · [Desktop runtime](internal/desktop/README.md)
+[1.2.2 release record](docs/releases/1.2.2.md) · [Build the desktop and bridge](docs/packaging.md) · [How sessions work](docs/design.md) · [Desktop runtime](internal/desktop/README.md)

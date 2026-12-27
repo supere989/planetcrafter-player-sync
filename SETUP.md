@@ -1,16 +1,16 @@
 # Player Sync setup and troubleshooting
 
-[Downloads and quick start](README.md) · [Release notes and manual packages](https://github.com/supere989/planetcrafter-player-sync/releases/tag/v1.2.1)
+[Downloads and quick start](README.md) · [Release notes and manual packages](https://github.com/supere989/planetcrafter-player-sync/releases/tag/v1.2.2)
 
 ## Update Player Sync
 
 Start `player-sync.exe` on Windows or `./player-sync` on Linux. The launcher checks for signed desktop updates at startup and every six hours while automatic updates are enabled. Close Planet Crafter and finish pending edits. Player Sync can restart on its own when idle.
 
-On **1.1.5**, open **Desktop updates** to find both **Check for updates** and **Apply Update**. On **1.2.0 and 1.2.1**, follow these steps.
+On **1.1.5**, open **Desktop updates** to find both **Check for updates** and **Apply Update**. On **1.2.0 through 1.2.2**, follow these steps.
 
 1. **Find the update.** Open **Advanced Options → Update settings**. Look for **Advanced Options** beside the multiplayer controls or under **Game setup**. If updates are paused, choose **Resume automatic updates**. Select **Check for updates**.
 2. **Install the update.** Expand **Desktop updates** at the bottom of the window. Wait for the download to finish, then choose **Apply Update**. If you have unsaved setup changes, finish them first.
-3. **Confirm the result.** After the restart, expand **Desktop updates** to see the running version. In **Game setup**, check the selected profile and choose **Check dependencies**. For this release the desktop and bridge should both report **1.2.1**.
+3. **Confirm the result.** After the restart, expand **Desktop updates** to see the running version. In **Game setup**, check the selected profile and choose **Check dependencies**. For this release the desktop and bridge should both report **1.2.2**.
 
 The bridge is the Player Sync mod that runs inside the game. Once the new desktop starts successfully, it can update a recognized older bridge in the selected profile with the game closed. You don't have to host, join or launch the game to trigger that update. When you switch to another profile, **Host a session** or **Join a session** can prepare its bridge.
 
@@ -20,7 +20,7 @@ Select the profile you want in your manager first. Check the manager and profile
 
 ### Vortex on Windows
 
-- Enable the **Planet Crafter Player Sync Profiles** extension for named profile detection. Full-Auto includes the extension. In 1.2.1 the extension version is **0.3.12**. Its version is separate from the bridge version.
+- Enable the **Planet Crafter Player Sync Profiles** extension for named profile detection. Full-Auto includes the extension. In 1.2.2 the extension version is **0.3.13**. Its version is separate from the bridge version.
 - Keep Vortex open with the intended profile active. Let it restart if requested and leave **Player Sync Prerequisites** enabled during deployment.
 - If Player Sync asks you to deploy manually, choose **Deploy Mods** in Vortex, wait for deployment to finish, then return to **Game setup** and check dependencies.
 
@@ -33,9 +33,9 @@ Select the profile you want in your manager first. Check the manager and profile
 
 **Game setup** identifies the missing component. Use the matching Full-Auto desktop on both computers. BepInEx 5 and [ModConfMenu](https://www.nexusmods.com/planetcrafter/mods/300) must be available in the selected installation. ModConfMenu may require Nexus access or the original archive in Downloads.
 
-If Player Sync asks for a manual bridge package, close the game and install **one** archive from the [same release as the desktop](https://github.com/supere989/planetcrafter-player-sync/releases/tag/v1.2.1). Use the archive ending in `-vortex.zip` for Vortex, `-thunderstore.zip` for r2modman or Thunderstore Mod Manager, or `-modconfmenu.zip` for direct ModConfMenu import. Deploy in Vortex if applicable. Check that only one copy of `PlayerSyncPlugin.dll` is enabled.
+If Player Sync asks for a manual bridge package, close the game and install **one** archive from the [same release as the desktop](https://github.com/supere989/planetcrafter-player-sync/releases/tag/v1.2.2). Use the archive ending in `-vortex.zip` for Vortex, `-thunderstore.zip` for r2modman or Thunderstore Mod Manager, or `-modconfmenu.zip` for direct ModConfMenu import. Deploy in Vortex if applicable. Check that only one copy of `PlayerSyncPlugin.dll` is enabled.
 
-To verify a manual download, compare its SHA-256 with [SHA256SUMS.txt for 1.2.1](https://github.com/supere989/planetcrafter-player-sync/releases/download/v1.2.1/SHA256SUMS.txt). Run `Get-FileHash .\*.zip -Algorithm SHA256` in PowerShell or `sha256sum *.zip` on Linux from the download folder.
+To verify a manual download, compare its SHA-256 with [SHA256SUMS.txt for 1.2.2](https://github.com/supere989/planetcrafter-player-sync/releases/download/v1.2.2/SHA256SUMS.txt). Run `Get-FileHash .\*.zip -Algorithm SHA256` in PowerShell or `sha256sum *.zip` on Linux from the download folder.
 
 ## Troubleshooting
 
